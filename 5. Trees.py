@@ -31,7 +31,8 @@ class BinarySearchTree:
 
 
     ###############################
-    #Insert value in tree
+    #Insert value in tree. 
+    # Return True or False
     ###############################
     def insert(self,value):
 
@@ -60,11 +61,11 @@ class BinarySearchTree:
                 return False
 
             #Assign node to the left of parent
-            #If new node value is less than parent value
+            # If new node value is less than parent value
             if newNode.value < temp.value:
 
                 #If left child of parent is None
-                #Assign new node to left child
+                # Assign new node to left child
                 if temp.left is None:
                     temp.left = newNode
 
@@ -73,7 +74,7 @@ class BinarySearchTree:
                     return True
 
                 #Else, if another value already exists on
-                # the left slot, update 'temp' as that 
+                # the left slot, update 'temp' as the existing 
                 # left child. And go through loop again.
                 temp = temp.left
 
@@ -91,7 +92,7 @@ class BinarySearchTree:
                     return True
 
                 #Else, if another value already exists on
-                # the right, update 'temp' as that
+                # the right, update 'temp' as the existing
                 # right child. And go through loop again.
                 temp = temp.right
 
@@ -105,7 +106,7 @@ class BinarySearchTree:
         #For empty tree - below two
         # lines can be skipped, since
         # while loop condition checks
-        # for this
+        # for this and skips the loop.
 
         # if self.root is None:
         #     return False
@@ -130,7 +131,7 @@ class BinarySearchTree:
 
             #The matching node will reach
             # this condition since it's
-            # not greater or lesser than
+            # not greater or lesser than,
             # i.e. equal to our value
             else:
                 return True
@@ -142,7 +143,7 @@ class BinarySearchTree:
 
 
 ###################################
-# End of Queues class
+# End of Binary Search Tree class
 ###################################
 
 

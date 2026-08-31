@@ -59,7 +59,11 @@ class Queue:
         #For existing queues,
         # add value as the new 'last'
         else:
+            #Add node after the existing
+            # last node
             self.last.next = newNode
+            #After updating the above,
+            # mark the new node as 'last'
             self.last = newNode
 
         #Update length of queue
@@ -80,17 +84,20 @@ class Queue:
 
         # Store first value in 'temp'
         temp = self.first
-
+ 
         # Case II: if size of queue is 1
         if self.length == 1:
             self.first = None
             self.last = None
 
         # Case III: Size of queue more than 1
-        # Update 'first' to the second node
-        #  and unlink the old 'next'
+        # Move 'first' pointer to the second node
+        #  and unlink the old 'next'.
         else:
+            #Move pointer. Second node now 
+            # becomes the 'first'.
             self.first = self.first.next
+            #Unlink
             temp.next = None
 
         #Finalize by updating length 
