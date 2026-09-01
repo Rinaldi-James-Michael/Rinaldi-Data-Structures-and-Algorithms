@@ -1,5 +1,7 @@
 ###################################
 # Start of Hash table class
+# Average time complexity for 
+# search, insert and delete is O(1)
 ###################################
 
 class HashTable:
@@ -8,7 +10,9 @@ class HashTable:
     #Initialize/Construct the Table
     # Default Size - 7 (Index 0 to 6), 
     # not 8 since index 7 would increase 
-    # randomness.
+    # randomness. Can be overridden by 
+    # providing size as input during 
+    # object creation.
     #####################################
     def __init__(self, size = 7):
 
@@ -90,9 +94,60 @@ class HashTable:
         # calculating hash value.
         index = self.hash(key)
 
-        #
-        if self.data_map[index] is not None:
+        #Get the list at the Hash Table's index.
+        listAtIndex = self.data_map[index]
 
+        #Check if value exists at the index
+        if listAtIndex is not None:
+
+            #Loop through values inside the sub-list
+            # which is at the hash table's index.
+            for i in range( len(listAtIndex) ):
+
+                #Verify if the key at that index matches
+                # the key fetched from function input.
+                # i -> index of specific key-value pair 
+                # (which is is a sub list inside the hash table list)
+                # 0 -> index of the key in the key-value pair list.
+                if listAtIndex[i][0] == key:
+
+                    #Return the value at index i
+                    # 1 -> index of the value in the key-value 
+                    # pair list.
+                    return listAtIndex[i][1]
+
+        #If key not found in the above if statement,
+        return None
+
+
+    #######################################
+    # Keys - Get all keys in the hash table
+    #######################################
+    def keys(self):
+
+        #Create a list to hold all keys
+        allKeys = []
+
+        #Loop through the hash table
+        for i in range( len(self.data_map)):
+
+            #If index in hash table has a value,
+            # then proceed.
+            if self.data_map[i] is not None:
+
+                #Loop through the sub-list at the 
+                # hash table's index (i).
+                for j in range( len(self.data_map[i]) ):
+
+                    #Store the key-value pair
+                    keyValuePair = self.data_map[i][j]
+
+                    #Append the key to the allKeys list
+                    # 0 is key, and 1 is value
+                    allKeys.append(keyValuePair[0])
+
+        #Return the list of all keys
+        return allKeys
 
 ###################################
 # End of Hash table class
@@ -138,5 +193,33 @@ myHashTable.setItem('axe', 100)
 
 #print the table
 myHashTable.printTable()
+
+print("\n#---------------#\n")
+
+
+##################################
+#III. Get value from hash table 
+# with key as input.
+##################################
+print("III. Get value from Hash table with key as input\n")
+
+#Get value for each key
+print("Value for key 'bolts':", myHashTable.getItem('bolts'))
+print("Value for key 'washers':", myHashTable.getItem('washers'))
+print("Value for key 'lumber':", myHashTable.getItem('lumber'))
+print("Value for key 'axe':", myHashTable.getItem('axe'))
+
+print("\n#---------------#\n")
+
+
+##################################
+#IV. Get all Keys from the hash 
+# table.
+##################################
+print("IV. Get all keys from Hash table.\n")
+
+#Get all keys
+allKeys = myHashTable.keys()
+print("All keys in the hash table:", allKeys)
 
 print("\n#---------------#\n")
