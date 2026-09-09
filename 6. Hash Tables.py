@@ -80,7 +80,8 @@ class HashTable:
 
         #Append/add key-value pair/list to the
         # above empty list. The list can have 
-        # many key-value pairs. 
+        # many key-value pairs, hence, we use 
+        # 'append' instead of '='.
         self.data_map[index].append([key,value])
 
 
