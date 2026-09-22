@@ -43,7 +43,7 @@ class HashTable:
             # 23 -> Just a prime number chosen. Any prime number can be used 
             # to ensure unpredictability.
             # % -> Modulo operator. Gives you "remainder" of a division, with
-            # logic being, all remainders will be 0 to length of map
+            # logic being, all remainders will be in range (0 to length_of_map)
             myHash = (myHash + ord(letter) * 23) % len(self.data_map)
 
             #print(f"ASCII value -> {ord(letter)}, Hash value upto letter {letter} is {myHash}")
@@ -81,7 +81,7 @@ class HashTable:
         #Append/add key-value pair/list to the
         # above empty list. The list can have 
         # many key-value pairs, hence, we use 
-        # 'append' instead of '='.
+        # 'append' instead of '='/assign.
         self.data_map[index].append([key,value])
 
 
@@ -109,12 +109,11 @@ class HashTable:
                 # the key fetched from function input.
                 # i -> index of specific key-value pair 
                 # (which is is a sub list inside the hash table list)
-                # 0 -> index of the key in the key-value pair list.
+                # 0 -> index of the 'key' in the 'key-value list'.
                 if listAtIndex[i][0] == key:
 
                     #Return the value at index i
-                    # 1 -> index of the value in the key-value 
-                    # pair list.
+                    # 1 -> index of the 'value' in the 'key-value list'
                     return listAtIndex[i][1]
 
         #If key not found in the above if statement,

@@ -62,6 +62,39 @@ def commonItemDictionary2(list1, list2):
 
 #-------------------------------------------#
 
+#Custom solution with just one for loop,
+# and pnly parses through smallest list.
+def commonItemDictionary3(list1,list2):
+    
+    #Get List with least elements
+    listToCheck = list1 if len(list1)<len(list2) else list2
+    
+    #Get the other list (most elements)
+    listToFindMatch = list2 if listToCheck == list1 else list1
+    
+    #Convert list with most elements to a dictionary
+    listToFindMatchDict = dict.fromkeys(listToFindMatch,True)
+    
+    # print(listToCheck)
+    # print(listToFindMatchDict)
+    
+    #Loop through smallest list
+    for i, ValueToReturn in enumerate(listToCheck):
+        
+        #Fetch 'smaller list' item from 'bigger list' dictionary.
+        # This results in an automatic match. No value returned
+        # in case of no match.
+        matchingValue = listToFindMatchDict.get(ValueToReturn)
+        
+        #If a value is returned, condition will be True
+        if matchingValue:
+            print(matchingValue)
+            return ValueToReturn
+    
+    return None
+
+#-------------------------------------------#
+
 list1 = [1,3,5]
 list2 = [2,4,5]
 
