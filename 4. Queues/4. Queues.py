@@ -97,7 +97,9 @@ class Queue:
             #Move pointer. Second node now 
             # becomes the 'first'.
             self.first = self.first.next
-            #Unlink
+            
+            #Unlink temp's 'next' link which
+            # is the old 'first' node.
             temp.next = None
 
         #Finalize by updating length 
